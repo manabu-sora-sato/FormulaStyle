@@ -1,3 +1,18 @@
+function singleSharpChicane(p, centerP, dir) {
+  var d = (p - centerP) / 0.14;
+  var env = Math.exp(-d * d);
+  var bend = Math.tanh(d * 2.4) * 170 * dir;
+  var snap = Math.exp(-Math.pow(d * 2.8, 2)) * 110 * (-dir);
+  return env * (bend + snap);
+}
+
+function chicaneWave(p) {
+  var base = Math.sin(p) * 50;
+  var ch1 = singleSharpChicane(p, 1.95, 1);
+  var ch2 = singleSharpChicane(p, 4.15, -1);
+  return base + ch1 + ch2;
+}
+
 var chicaneCenters = [1.95, 4.15];
 
 var courses = {
